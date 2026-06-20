@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Chicken - POS System v3.5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Real Chicken ☕🍗</h1>
+        <p>Sistemi i Kamarierit v3.5 (Rrjedha e Saktë)</p>
+    </header>
+
+    <div class="container">
+        <!-- FAQJA 1: MAPA E TAVOLINAVE -->
+        <section id="view-tables" class="view">
+            <h2>Zgjidhni Tavolinën</h2>
+            <div class="restaurant-map">
+                <div class="zone zone-1">
+                    <h3>Zona 1</h3>
+                    <div class="tables-grid" id="zone-1-tables"></div>
+                </div>
+                <div class="zone zone-2">
+                    <h3>Zona 2</h3>
+                    <div class="tables-grid" id="zone-2-tables"></div>
+                </div>
+                <div class="zone zone-4">
+                    <h3>Zona 4</h3>
+                    <div class="tables-grid" id="zone-4-tables"></div>
+                </div>
+                <div class="zone zone-3">
+                    <h3>Zona 3</h3>
+                    <div class="tables-grid" id="zone-3-tables"></div>
+                </div>
+            </div>
+            
+            <div class="legend">
+                <div><span class="dot green"></span> E lirë</div>
+                <div><span class="dot red"></span> Në Kuzhinë</div>
+                <div><span class="dot blue"></span> Gati te Shanku (Pritet Dërgimi)</div>
+                <div><span class="dot purple"></span> E zënë (Klienti duke ngrënë 6-7 min)</div>
+            </div>
+
+            <!-- RAPORTI I FITIMEVE -->
+            <div class="earnings-report">
+                <h3>📊 Raporti i Fitmeve Live</h3>
+                <div class="earnings-grid" id="earnings-table-list"></div>
+                <div class="total-restaurant-profit">
+                    Fitimi Total i Lokalist: <span id="grand-total-profit">0.00</span>€
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQJA 2: POROSIA -->
+        <section id="view-order" class="view hidden">
+            <div class="order-header">
+                <button onclick="showView('view-tables')" class="btn-back">⬅ Kthehu</button>
+                <h2>Porosia për <span id="selected-table-label">--</span></h2>
+                <button onclick="autoSuggestOrder()" class="btn-suggest">✨ Sugjero Porosinë (Autopilot)</button>
+            </div>
+            <div class="order-container">
+                <div class="menu-section" id="menu-container"></div>
+                <div class="cart-section">
+                    <h3>Përmbledhja</h3>
+                    <ul id="cart-list"></ul>
+                    <div class="total-price">Total: <span id="cart-total">0.00</span>€</div>
+                    <button class="btn-submit" onclick="submitOrder()">Dërgo në Kuzhinë 🧑‍🍳</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQJA 3: AKSIONET (KUZHINA, SHANKU, TAVOLINA) -->
+        <section id="view-action" class="view hidden">
+            <div class="order-header">
+                <button onclick="showView('view-tables')" class="btn-back">⬅ Kthehu</button>
+                <h2>Menaxhimi i <span id="action-table-label">--</span></h2>
+            </div>
+            <div class="action-layout">
+                <div class="action-card">
+                    <p>Statusi aktual: <strong id="action-table-status">--</strong></p>
+                    <div id="timer-display-container">
+                        <p>Koha e mbetur: <span id="action-timer" class="timer-countdown">00:00</span></p>
+                    </div>
+                    <!-- Butoni kur është e kaltër -->
+                    <button id="btn-serve" class="btn-serve hidden" onclick="serveToTable()">Dërgo te Tavolina (U Shërbye) 🏃‍♂️</button>
+                    <!-- Butoni kur është e pembe -->
+                    <button id="btn-done" class="btn-done hidden" onclick="markAsDone()">Përfundo & Mbyll Faturën (Done) ✅</button>
+                </div>
+                <div class="order-details-card">
+                    <h3>Artikujt:</h3>
+                    <ul id="action-order-items"></ul>
+                    <div class="order-total-display">Vlera: <span id="action-order-total">0.00</span>€</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
